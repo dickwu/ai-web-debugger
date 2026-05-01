@@ -16,6 +16,7 @@ extraMetadata:
   main: out/main/main.js
 
 directories:
+  buildResources: build
   output: dist
 
 # Files to include in the packaged app
@@ -25,6 +26,7 @@ files:
 
 # macOS — ad-hoc signing for local dev (v0.2 adds proper signing per plan §7)
 mac:
+  icon: build/icon.icns
   target:
     - dmg
     - zip
@@ -34,8 +36,10 @@ mac:
 
 # Windows
 win:
+  icon: build/icon.ico
   target: nsis
 
 # Linux
 linux:
+  icon: build/icon.png
   target: AppImage

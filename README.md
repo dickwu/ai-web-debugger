@@ -25,6 +25,19 @@ bun run fixture
 
 The fixture server at `http://127.0.0.1:4321/` serves a pre-wired debug site with intentional errors, slow endpoints, and secret-leaking routes so you can exercise every tool without a real target.
 
+## Install With Homebrew
+
+```bash
+brew tap dickwu/tap
+brew install --cask ai-web-debugger
+```
+
+The macOS build is unsigned and not notarized. If macOS shows a damaged app or quarantine warning, run:
+
+```bash
+sudo xattr -d com.apple.quarantine /Applications/AI\ Web\ Debugger.app/
+```
+
 ## Architecture
 
 The app is split into three Electron processes. The **main process** owns all privileged work: CDP attachment, network/console recording, the `ToolRegistry`, `AgentRunner`, and all file I/O. It communicates with the **renderer** through a narrow, typed IPC whitelist exposed by `contextBridge` in the preload script — raw `ipcRenderer` is never exposed. The **target web page** runs in a fully sandboxed `WebContentsView` with no preload and no Node access; it is treated as untrusted at all times.

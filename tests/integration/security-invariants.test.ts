@@ -18,12 +18,13 @@
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Redactor } from '../../src/main/capture/Redactor.js';
 
 // ─── Path helpers ─────────────────────────────────────────────────────────────
 
-const ROOT = resolve(import.meta.url.replace('file://', '').replace(/\/[^/]+$/, '/../..'));
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const SRC_DIR = join(ROOT, 'src');
 const MAIN_DIR = join(SRC_DIR, 'main');
 
@@ -56,7 +57,7 @@ describe('static security invariants', () => {
       const text = readFileSync(file, 'utf8');
       // Match actual import statements, not just comments
       if (/import\s+.*BrowserView.*from\s+['"]electron['"]/.test(text)) {
-        violators.push(file.replace(ROOT + '/', ''));
+        violators.push(relative(ROOT, file));
       }
     }
     expect(violators).toEqual([]);
@@ -75,7 +76,7 @@ describe('static security invariants', () => {
         // Skip comment lines
         if (trimmed.startsWith('//') || trimmed.startsWith('*')) continue;
         if (/webContents\.executeJavaScript\s*\(/.test(line)) {
-          violators.push(`${file.replace(ROOT + '/', '')}:${i + 1}`);
+          violators.push(`${relative(ROOT, file)}:${i + 1}`);
         }
       }
     }
@@ -88,7 +89,7 @@ describe('static security invariants', () => {
     const violators: string[] = [];
     for (const file of allSrcFiles) {
       // Only check src/ not tests/
-      const rel = file.replace(ROOT + '/', '');
+      const rel = relative(ROOT, file);
       if (rel.startsWith('tests/')) continue;
       const text = readFileSync(file, 'utf8');
       const lines = text.split('\n');

@@ -1,6 +1,6 @@
 {
   "name": "ai-web-debugger",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Electron-based observable browser for LLM-driven webpage debugging",
   "main": "out/main/main.js",
   "type": "module",
@@ -20,6 +20,7 @@
   },
   "scripts": {
     "dev": "electron-vite dev",
+    "icons": "node scripts/generate-icons.mjs",
     "build": "tsc --noEmit && electron-vite build",
     "preview": "electron-vite preview",
     "start": "electron .",
