@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AppConfig",
+  "description": "AI Web Debugger configuration schema. Spec §18.12.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxTextBodyBytes": { "type": "integer", "minimum": 0 },
+        "preserveLogAcrossNavigations": { "type": "boolean" },
+        "captureResponseBodies": { "type": "boolean" },
+        "captureRequestPostData": { "type": "boolean" },
+        "redactSecrets": { "type": "boolean" },
+        "allowPrivateNetworkTargets": { "type": "boolean" },
+        "allowedDomains": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "blockedDomains": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "blockPrivateNetwork": { "type": "boolean" },
+        "allowedDomains": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "actionPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "confirm": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "deny": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "browser": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultViewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": { "type": "integer", "minimum": 100 },
+            "height": { "type": "integer", "minimum": 100 }
+          }
+        },
+        "userAgent": { "type": "string" },
+        "locale": { "type": "string" },
+        "timezone": { "type": "string" }
+      }
+    },
+    "sessions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxScreenshots": { "type": "integer", "minimum": 0 },
+        "sessionDir": { "type": "string" },
+        "retentionDays": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "llm": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": { "type": "string" },
+        "maxTokens": { "type": "integer", "minimum": 1 },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 2 }
+      }
+    }
+  }
+}

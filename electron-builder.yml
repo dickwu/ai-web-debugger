@@ -1,0 +1,41 @@
+# electron-builder configuration for AI Web Debugger
+# Local: bun run dist
+# CI release: triggered by pushing a tag matching v* (see .github/workflows/release.yml)
+
+appId: com.aiwebdebugger.desktop
+productName: AI Web Debugger
+
+# Publish artifacts to the GitHub release matching the tag.
+# `releaseType: release` creates a non-draft, non-prerelease release.
+publish:
+  provider: github
+  releaseType: release
+
+# Override entry point so builder picks the electron-vite output
+extraMetadata:
+  main: out/main/main.js
+
+directories:
+  output: dist
+
+# Files to include in the packaged app
+files:
+  - out/**/*
+  - package.json
+
+# macOS — ad-hoc signing for local dev (v0.2 adds proper signing per plan §7)
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.developer-tools
+  hardenedRuntime: false
+  identity: null
+
+# Windows
+win:
+  target: nsis
+
+# Linux
+linux:
+  target: AppImage

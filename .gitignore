@@ -1,0 +1,20 @@
+node_modules/
+out/
+dist/
+.DS_Store
+*.log
+.session-artifacts/
+.env
+.env.local
+.vite/
+coverage/
+*.tsbuildinfo
+
+# OMC tooling — keep plans, ignore runtime state
+.omc/state/
+.omc/sessions/
+.omc/notepad.md
+.omc/research/
+.omc/logs/
+.omc/drafts/
+

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Debug Site Fixture</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <h1 aria-label="Debug Site Fixture heading">Debug Site Fixture</h1>
+
+    <h2>Login</h2>
+    <form
+      id="login-form"
+      action="/api/fail"
+      method="POST"
+      data-testid="login-form"
+    >
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="Email"
+        required
+      />
+
+      <label for="pw">Password</label>
+      <input
+        id="pw"
+        name="password"
+        type="password"
+        placeholder="Password"
+        required
+      />
+
+      <button type="submit" data-testid="login-submit">Submit</button>
+    </form>
+
+    <section id="actions">
+      <button id="trigger-ok" data-testid="trigger-ok">Trigger OK</button>
+      <button id="trigger-fail" data-testid="trigger-fail">Trigger Fail</button>
+      <button id="trigger-slow" data-testid="trigger-slow">Trigger Slow</button>
+      <button id="trigger-secret" data-testid="trigger-secret">Trigger Secret</button>
+      <button id="request-permission" data-testid="request-perm">
+        Request Geolocation
+      </button>
+    </section>
+
+    <nav aria-label="Test navigation links">
+      <a href="/non-existent.html" data-testid="dead-link" aria-label="Dead link for navigation tests">
+        Dead Link
+      </a>
+    </nav>
+
+    <!-- defer so DOM is ready before app.js runs -->
+    <script defer src="/app.js"></script>
+    <!-- error.js runs immediately and throws an uncaught exception -->
+    <script src="/error.js"></script>
+  </body>
+</html>
