@@ -1,6 +1,6 @@
 {
   "name": "ai-web-debugger",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Electron-based observable browser for LLM-driven webpage debugging",
   "main": "out/main/main.js",
   "type": "module",
