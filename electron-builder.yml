@@ -24,15 +24,17 @@ files:
   - out/**/*
   - package.json
 
-# macOS — ad-hoc signing for local dev (v0.2 adds proper signing per plan §7)
+# macOS — signed with Developer ID and notarized in CI when APPLE_* secrets are set
 mac:
   icon: build/icon.icns
   target:
     - dmg
     - zip
   category: public.app-category.developer-tools
-  hardenedRuntime: false
-  identity: null
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
 
 # Windows
 win:
